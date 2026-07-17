@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
-import { Courgette } from "next/font/google"
+import localFont from "next/font/local";
 import BackgroundCircle from "@/app/components/BackgroundCircle"
 import Footer from "@/app/components/Footer"
 import "./assets/styles/globals.css"
 
-const courgette = Courgette({
-  weight: "400",
-  subsets: ["latin"],
+const courgette = localFont({
+  src: "../public/fonts/Courgette-Regular.ttf",
 });
 
 export const metadata: Metadata = {
