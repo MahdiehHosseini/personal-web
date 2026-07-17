@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import bgCircle from "@/app/assets/images/bgCircle.png"
-import Image from "next/image"
 import { Courgette } from "next/font/google"
+import BackgroundCircle from "@/app/components/BackgroundCircle"
+import Footer from "@/app/components/Footer"
 import "./assets/styles/globals.css"
 
 const courgette = Courgette({
@@ -23,18 +23,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`mx-8 mt-16 min-h-screen ${courgette.className}`}>
         {children}
-        <Image
-          src={bgCircle}
-          alt="circle"
-          width={350}
-          height={350}
-          className="absolute right-0.5 bottom-10"
-        />
-        <footer className="relative flex justify-center w-full">
-          <p className="bg-stone-200 text-stone-500 bottom-0 fixed text-center py-2.5 px-12 text-xs rounded-full">
-            designed &amp; programmed by me
-          </p>
-        </footer>
+        <BackgroundCircle />
+        <Footer />
       </body>
     </html>
   );

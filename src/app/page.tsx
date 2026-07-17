@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
-import circle from "@/app/assets/images/circle.png";
 import underline from "@/app/assets/images/underline.png";
+import Image from "next/image";
+import CircleLabel from "@/app/components/CircleLabel";
 
 export default function Home() {
   return (
@@ -14,12 +14,10 @@ export default function Home() {
 
       <span className="flex justify-around my-8">
         <Link className="flex items-center" href="/skills">
-          <Image unoptimized width={50} height={50} src={circle} alt="circle" />
-          <p className="text-lg -ml-5 -mt-1">Skills</p>
+          <CircleLabel title="Skills" />
         </Link>
         <Link className="flex items-center" href="/works">
-          <Image unoptimized width={50} height={50} src={circle} alt="circle" />
-          <p className="text-lg -ml-5 -mt-1">Last works</p>
+          <CircleLabel title="Last works" />
         </Link>
       </span>
 

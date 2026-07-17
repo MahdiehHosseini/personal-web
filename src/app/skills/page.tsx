@@ -1,5 +1,3 @@
-import Image from "next/image";
-import circle from "@/app/assets/images/circle.png";
 import html from "@/app/assets/images/html.png";
 import css from "@/app/assets/images/css.png";
 import js from "@/app/assets/images/js.png";
@@ -12,7 +10,8 @@ import mui from "@/app/assets/images/mui.png";
 import nuxt from "@/app/assets/images/nuxt.png";
 import svelte from "@/app/assets/images/svelte.png";
 import vue from "@/app/assets/images/vue.png";
-
+import SectionHeader from "@/app/components/SectionHeader";
+import SkillIcon from "@/app/components/SkillIcon";
 
 const techSkills = [
   [
@@ -50,10 +49,7 @@ export default function Skills() {
   return (
     <>
       <section>
-        <div className="flex items-center">
-          <Image unoptimized width={50} height={50} src={circle} alt="circle" />
-          <p className="text-lg -ml-5 -mt-1">Technical skills</p>
-        </div>
+        <SectionHeader title="Technical skills" />
 
         {techSkills.map((row, i) => (
           <div
@@ -62,19 +58,13 @@ export default function Skills() {
           >
             <span className="flex items-center justify-between">
               {row.map((skill) => (
-                <div
+                <SkillIcon
                   key={skill.alt}
-                  className="flex flex-col items-center w-1/4"
-                >
-                  <Image
-                    unoptimized
-                    width={47}
-                    height={47}
-                    src={skill.src}
-                    alt={skill.alt}
-                  />
-                  <p className={skill.className}>{skill.label}</p>
-                </div>
+                  src={skill.src}
+                  alt={skill.alt}
+                  label={skill.label}
+                  className={skill.className}
+                />
               ))}
             </span>
           </div>
@@ -82,10 +72,7 @@ export default function Skills() {
       </section>
 
       <section>
-        <div className="flex items-center">
-          <Image unoptimized width={50} height={50} src={circle} alt="circle" />
-          <p className="text-lg -ml-5 -mt-1">Soft skills</p>
-        </div>
+        <SectionHeader title="Soft skills" />
         <ul className="list-disc text-sm ml-14 font-medium">
           {softSkills.map((skill) => (
             <li key={skill}>{skill}</li>
